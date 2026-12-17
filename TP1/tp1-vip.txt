@@ -1,0 +1,12 @@
+=== Adresses de n1 ===
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.168.56.11/24 brd 192.168.56.255 scope global enp0s8
+       valid_lft forever preferred_lft forever
+    inet 192.168.56.100/24 scope global secondary enp0s8
+       valid_lft forever preferred_lft forever
+=== Adresses de n2 ===
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.168.56.12/24 brd 192.168.56.255 scope global enp0s8
+       valid_lft forever preferred_lft forever
+=== Test de la VIP depuis adm ===
+Servi par : <strong>n1</strong></p>

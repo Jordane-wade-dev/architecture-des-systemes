@@ -1,0 +1,12 @@
+Servi par : <strong>n1</strong></p>
+Servi par : <strong>n2</strong></p>
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Wed, 16 Dec 2026 22:07:59 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+X-Served-By: n1
+
+ok
+Non. Si n1 tombe en panne, le client continue de contacter n1 car aucune adresse commune ne bascule vers n2.
