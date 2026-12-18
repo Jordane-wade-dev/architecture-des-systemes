@@ -1,2 +1,0 @@
-01f882e OreadeTrack 1.1 - rolling update
-5e41361 Role web Oreade - etat de reference v1.0
