@@ -1,0 +1,60 @@
+n2 | CHANGED | rc=0 >>
+Pacemaker Nodes:
+ Online: n1 n2
+ Standby:
+ Standby with resource(s) running:
+ Maintenance:
+ Offline:
+Pacemaker Remote Nodes:
+ Online:
+ Standby:
+ Standby with resource(s) running:
+ Maintenance:
+ Offline:
+n1 | CHANGED | rc=0 >>
+Pacemaker Nodes:
+ Online: n1 n2
+ Standby:
+ Standby with resource(s) running:
+ Maintenance:
+ Offline:
+Pacemaker Remote Nodes:
+ Online:
+ Standby:
+ Standby with resource(s) running:
+ Maintenance:
+ Offline:
+n2 | CHANGED | rc=0 >>
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+n1 | CHANGED | rc=0 >>
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+n2 | CHANGED | rc=0 >>
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+n1 | CHANGED | rc=0 >>
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+n1 | CHANGED | rc=0 >>
+disabled
+n2 | CHANGED | rc=0 >>
+disabled
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Fri, 18 Dec 2026 06:33:34 GMT
+Content-Type: text/html
+Content-Length: 184
+Last-Modified: Fri, 18 Dec 2026 06:09:06 GMT
+Connection: keep-alive
+ETag: "6b24ce02-b8"
+X-Served-By: n1
+X-App-Version: 1.1
+Accept-Ranges: bytes
+
