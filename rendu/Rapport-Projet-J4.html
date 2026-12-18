@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Projet OréadeTrack - TP4</title><style>@page{size:A4;margin:16mm}body{font-family:Arial,sans-serif;color:#17232e;font-size:10.4pt;line-height:1.4;margin:0}h1{font-size:22pt;margin:0 0 5px}h2{font-size:15pt;margin:12px 0 6px}p{margin:0 0 6px}figure{text-align:center;margin:8px 0;break-inside:avoid}img{max-width:100%;max-height:80mm}figcaption{font-size:9pt;color:#454f58}pre{background:#f2f4f6;padding:6px;white-space:pre-wrap}section+section{break-before:page}</style></head><body>
+<section>
+<h1>Projet OréadeTrack - TP4</h1><p>WADEFAÏ Jordane</p>
+<h2>1. Installation de Zabbix sur adm</h2>
+<p>Zabbix 7.0 LTS a été installé avec MariaDB et nginx. Le frontend est accessible sur le port 8080. Les ports 10050 et 10051 sont en écoute pour l&#x27;agent et le serveur. La base contient 203 tables ; le test HTTP renvoie 200. Le mot de passe Administrateur par défaut a été changé.</p>
+<pre>ss -lntp
+systemctl is-active zabbix-server zabbix-agent2 mariadb nginx php8.2-fpm</pre>
+<h2>2. Agents déployés avec Ansible</h2>
+<p>Le rôle monitoring configure les agents sur n1 et n2. Le test zabbix_get renvoie 2 pour le nombre de nœuds, 1 pour la VIP sur n1 et 0 sur n2. Un deuxième passage de site.yml donne changed=0 sur adm, n1 et n2.</p>
+<figure><img src="captures/01-hotes-zbx-vert.png" alt="Figure 1 - Les trois hôtes sont disponibles dans Zabbix."><figcaption>Figure 1 - Les trois hôtes sont disponibles dans Zabbix.</figcaption></figure>
+<figure><img src="captures/02-latest-data.png" alt="Figure 2 - Dernières valeurs reçues par Zabbix : état des nœuds, VIP et version."><figcaption>Figure 2 - Dernières valeurs reçues par Zabbix : état des nœuds, VIP et version.</figcaption></figure>
+</section>
+<section>
+<h2>3. Supervision du cluster</h2>
+<p>Trois déclencheurs vérifient la disponibilité HTTP de la VIP, la perte de redondance et le split-brain. La surveillance de l&#x27;état du cluster complète le contrôle de /health, car une réponse HTTP 200 ne garantit pas que la redondance fonctionne.</p>
+<figure><img src="captures/03-declencheurs.png" alt="Figure 3 - Déclencheurs configurés dans Zabbix (dont le contrôle de la version)."><figcaption>Figure 3 - Déclencheurs configurés dans Zabbix (dont le contrôle de la version).</figcaption></figure>
+<figure><img src="captures/04-tableau-de-bord-normal.png" alt="Figure 4 - Tableau de bord en fonctionnement normal."><figcaption>Figure 4 - Tableau de bord en fonctionnement normal.</figcaption></figure>
+</section>
+<section>
+<h2>4. Test de déclenchement et de résolution</h2>
+<pre>pcs resource disable oreade_web
+pcs resource enable oreade_web</pre>
+<p>Le groupe est désactivé à 03:16:32. L&#x27;alerte PROBLEM apparaît à 03:16:48 (16 s). Après la réactivation à 03:17:53, elle passe à RESOLVED à 03:17:57. Les deux événements sont présents dans tp4-alerts.log.</p>
+<figure><img src="captures/05-tableau-de-bord-panne.png" alt="Figure 5 - Tableau de bord pendant la panne de la VIP."><figcaption>Figure 5 - Tableau de bord pendant la panne de la VIP.</figcaption></figure>
+<figure><img src="captures/06-problemes-pendant-panne.png" alt="Figure 6 - Problème de disponibilité détecté."><figcaption>Figure 6 - Problème de disponibilité détecté.</figcaption></figure>
+<figure><img src="captures/07-problemes-resolus.png" alt="Figure 7 - Résolution de l’alerte après réactivation."><figcaption>Figure 7 - Résolution de l’alerte après réactivation.</figcaption></figure>
+</section>
+<section>
+<h2>5. Contrôle supplémentaire : version de l’application</h2>
+<p>L&#x27;item oreade.vip.version contrôle l&#x27;en-tête X-App-Version reçu par adm. La version attendue est 1.1. Le déclencheur de sévérité moyenne demande trois résultats consécutifs différents de cette version. Il dépend de l&#x27;alerte VIP indisponible.</p>
+<p>La version 1.2 a été déployée temporairement sur le nœud actif à 03:19:13. L&#x27;alerte apparaît à 03:20:48 et disparaît à 03:22:18 après retour à la version 1.1 par Ansible.</p>
+<figure><img src="captures/08-controle-version-probleme.png" alt="Figure 8 - Alerte lors du test avec la version 1.2."><figcaption>Figure 8 - Alerte lors du test avec la version 1.2.</figcaption></figure>
+<figure><img src="captures/09-controle-version-resolu.png" alt="Figure 9 - Alerte résolue après retour à la version attendue."><figcaption>Figure 9 - Alerte résolue après retour à la version attendue.</figcaption></figure>
+<h2>6. Runbook et état de départ</h2>
+<p>Le runbook contient une fiche par alerte, avec les commandes de vérification, les actions autorisées et l&#x27;escalade. Le second passage Ansible ne signale aucun changement. Les fichiers de preuves du lot 1 au lot 4 sont joints dans rendu/. Le snapshot de fin de TP4 est indiqué dans les résultats transmis ; son existence ne peut pas être vérifiée par ce rapport seul.</p>
+</section>
+</body></html>
