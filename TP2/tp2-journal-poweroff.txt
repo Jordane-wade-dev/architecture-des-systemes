@@ -1,0 +1,18 @@
+déc. 18 03:58:02 n1 corosync[41441]:   [TOTEM ] Token has not been received in 2250 ms
+déc. 18 03:58:03 n1 corosync[41441]:   [TOTEM ] A processor failed, forming new configuration: token timed out (3000ms), waiting 3600ms for consensus.
+déc. 18 03:58:07 n1 corosync[41441]:   [QUORUM] Sync members[1]: 1
+déc. 18 03:58:07 n1 corosync[41441]:   [QUORUM] Sync left[1]: 2
+déc. 18 03:58:07 n1 corosync[41441]:   [QUORUM] Members[1]: 1
+déc. 18 03:58:07 n1 pacemaker-attrd[41455]:  notice: Node n2 state is now lost
+déc. 18 03:58:07 n1 pacemaker-based[41452]:  notice: Node n2 state is now lost
+déc. 18 03:58:07 n1 pacemaker-controld[41457]:  notice: Node n2 state is now lost
+déc. 18 03:58:07 n1 pacemaker-fenced[41453]:  notice: Node n2 state is now lost
+déc. 18 03:58:07 n1 pacemaker-fenced[41453]:  notice: Purged 1 peer with id=2 and/or uname=n2 from the membership cache
+déc. 18 03:58:07 n1 pacemaker-controld[41457]:  notice: Cluster does not have watchdog fencing device
+déc. 18 03:58:07 n1 pacemaker-schedulerd[41456]:  notice: On loss of quorum: Ignore
+déc. 18 03:58:07 n1 pacemaker-schedulerd[41456]:  warning: Blind faith: not fencing unseen nodes
+déc. 18 04:05:03 n1 corosync[41441]:   [QUORUM] Sync members[2]: 1 2
+déc. 18 04:05:03 n1 corosync[41441]:   [QUORUM] Sync joined[1]: 2
+déc. 18 04:05:03 n1 corosync[41441]:   [QUORUM] Members[2]: 1 2
+déc. 18 04:05:03 n1 pacemaker-fenced[41453]:  notice: Node n2 state is now member
+déc. 18 04:05:06 n1 pacemaker-schedulerd[41456]:  notice: On loss of quorum: Ignore

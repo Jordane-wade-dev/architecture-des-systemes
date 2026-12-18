@@ -1,0 +1,40 @@
+Cluster name: oreade-ha
+
+WARNINGS:
+No stonith devices and stonith-enabled is not false
+
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-18 02:35:00 +01:00)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Fri Dec 18 02:35:01 2026
+  * Last change:  Fri Dec 18 02:27:25 2026 by hacluster via crmd on n2
+  * 2 nodes configured
+  * 0 resource instances configured
+
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * No resources
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 192.168.56.11
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	connected
+1 n1 member
+2 n2 member
+quorum {
+    provider: corosync_votequorum
+    two_node: 1
+}
+
+logging {
+    to_logfile: yes
+    logfile: /var/log/corosync/corosync.log
